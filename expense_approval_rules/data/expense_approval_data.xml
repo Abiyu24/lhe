@@ -1,0 +1,37 @@
+<odoo>
+    <!-- Custom Users -->
+    <record id="custom_expense_user_1" model="res.users">
+        <field name="name">Expense Approver</field>
+        <field name="login">approver@example.com</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="expense_approval_role">team_approver</field>
+    </record>
+
+    <record id="custom_expense_user_2" model="res.users">
+        <field name="name">Backup Approver</field>
+        <field name="login">user@example.com</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="expense_approval_role">all_approver</field>
+    </record>
+
+    <!-- Expense Category -->
+    <record id="expense_category_gift" model="product.category">
+        <field name="name">Gift</field>
+        <field name="parent_id" ref="product.product_category_all"/>
+    </record>
+
+    <!-- Rules -->
+    <record id="default_rule_team_approver" model="expense.approval.rule">
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="category_id" ref="expense_category_gift"/>
+        <field name="max_amount">30.0</field>
+        <field name="max_monthly">100.0</field>
+        <field name="max_quarterly">300.0</field>
+        <field name="max_yearly">1200.0</field>
+    </record>
+
+    <record id="set_admin_role" model="res.users">
+        <field name="expense_approval_role">team_approver</field>
+    </record>
+</odoo>

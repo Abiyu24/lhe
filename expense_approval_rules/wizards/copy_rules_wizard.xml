@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_copy_rules_wizard_form" model="ir.ui.view">
+        <field name="name">copy.rules.wizard.form</field>
+        <field name="model">expense.copy.rules.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Copy Expense Approval Rules">
+                <group>
+                    <field name="user_id"/>
+                    <field name="company_id"/>
+                    <field name="markup_percentage"/>
+                </group>
+                <footer>
+                    <button name="action_copy_rules" string="Copy Rules" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_copy_rules_wizard" model="ir.actions.act_window">
+        <field name="name">Copy Expense Approval Rules</field>
+        <field name="res_model">expense.copy.rules.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_copy_rules_wizard_form"/>
+    </record>
+</odoo>

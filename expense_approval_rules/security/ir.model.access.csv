@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expense_approval_rule_manager,expense.approval.rule.manager,model_expense_approval_rule,hr_expense.group_hr_expense_manager,1,1,1,1
+access_expense_approval_rule_team,expense.approval.rule.team,model_expense_approval_rule,hr_expense.group_hr_expense_team_approver,1,0,0,0
+access_expense_approval_rule_user,expense.approval.rule.user,model_expense_approval_rule,hr_expense.group_hr_expense_user,1,0,0,0

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_inherit_expense" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.expense</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Expense Approval">
+                    <group>
+                        <field name="expense_approval_role"/>
+                        <field name="expense_approval_rule_ids" widget="one2many_list">
+                            <tree editable="bottom">
+                                <field name="company_id"/>
+                                <field name="category_id"/>
+                                <field name="max_amount"/>
+                                <field name="max_monthly"/>
+                                <field name="max_quarterly"/>
+                                <field name="max_yearly"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <button name="%(expense_approval_rules.action_copy_rules_wizard)d" string="Copy Rules" type="action"
+                            class="btn-primary"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
